@@ -1,5 +1,4 @@
- # Mi perfil personal
-
+# Mi perfil personal
 ## Información personal
 
 - **Nombre:** Jefferson Mero
@@ -17,3 +16,4 @@ Soy una persona interesada en la tecnología, la programación y el aprendizaje 
 - Tecnología e innovación.
 - Deportes y entrenamiento.
 - Aprender nuevos lenguajes de programación.
+
