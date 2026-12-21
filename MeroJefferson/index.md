@@ -3,8 +3,9 @@
 ## Información personal
 
 - **Nombre:** Jefferson Mero
-- **Edad:** [Escribe tu edad actual]
+- **Edad:** 24 años
 - **Profesión:** Estudiante de Desarrollo de Software y Programación
+- **Correo electrónico:** alexmero209@gmail.com
 
 ## Sobre mí
 
