@@ -1,0 +1,29 @@
+name: Pipeline DevOps
+
+on:
+  workflow_dispatch:
+
+env:
+  CARPETA: Mero-Jefferson
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "1. Información"
+        env:
+          ACTOR: ${{ github.actor }}
+          REPOSITORIO: ${{ github.repository }}
+          PROPIETARIO: ${{ github.repository_owner }}
+          RAMA: ${{ github.ref_name }}
+          COMMIT: ${{ github.sha }}
+          EJECUCION: ${{ github.run_id }}
+          FLUJO: ${{ github.workflow }}
+        run: |
+          echo "Actor: $ACTOR"
+          echo "Repositorio: $REPOSITORIO"
+          echo "Propietario: $PROPIETARIO"
+          echo "Rama: $RAMA"
+          echo "SHA: $COMMIT"
+          echo "Run ID: $EJECUCION"
+          echo "Workflow: $FLUJO"
