@@ -47,3 +47,6 @@ jobs:
           find "$CARPETA" -mindepth 1 -maxdepth 1 -type d | sort
           echo "Archivos Markdown:"
           find "$CARPETA" -type f -name "*.md" | sort
+
+      - name: "4. Despliegue simulado"
+        run: bash scripts/index.sh "$CARPETA"
