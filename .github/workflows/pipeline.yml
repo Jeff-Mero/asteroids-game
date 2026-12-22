@@ -1,0 +1,52 @@
+name: Pipeline DevOps
+
+on:
+  workflow_dispatch:
+
+env:
+  CARPETA: Mero-Jefferson
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "1. Información"
+        env:
+          ACTOR: ${{ github.actor }}
+          REPOSITORIO: ${{ github.repository }}
+          PROPIETARIO: ${{ github.repository_owner }}
+          RAMA: ${{ github.ref_name }}
+          COMMIT: ${{ github.sha }}
+          EJECUCION: ${{ github.run_id }}
+          FLUJO: ${{ github.workflow }}
+        run: |
+          echo "Actor: $ACTOR"
+          echo "Repositorio: $REPOSITORIO"
+          echo "Propietario: $PROPIETARIO"
+          echo "Rama: $RAMA"
+          echo "SHA: $COMMIT"
+          echo "Run ID: $EJECUCION"
+          echo "Workflow: $FLUJO"
+
+      - name: "2. Sistema"
+        run: |
+          echo "Fecha: $(date +%F)"
+          echo "Hora UTC: $(date -u +%T)"
+          echo "Sistema operativo: $(uname -s)"
+          echo "Kernel: $(uname -r)"
+          echo "Arquitectura: $(uname -m)"
+          echo "Hostname: $(hostname)"
+          echo "Directorio actual: $(pwd)"
+
+      - name: Descargar el código
+        uses: actions/checkout@v6
+
+      - name: "3. Informe"
+        run: |
+          echo "Carpetas:"
+          find "$CARPETA" -mindepth 1 -maxdepth 1 -type d | sort
+          echo "Archivos Markdown:"
+          find "$CARPETA" -type f -name "*.md" | sort
+
+      - name: "4. Despliegue simulado"
+        run: bash scripts/index.sh "$CARPETA"
