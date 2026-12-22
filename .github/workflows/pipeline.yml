@@ -27,3 +27,13 @@ jobs:
           echo "SHA: $COMMIT"
           echo "Run ID: $EJECUCION"
           echo "Workflow: $FLUJO"
+
+      - name: "2. Sistema"
+        run: |
+          echo "Fecha: $(date +%F)"
+          echo "Hora UTC: $(date -u +%T)"
+          echo "Sistema operativo: $(uname -s)"
+          echo "Kernel: $(uname -r)"
+          echo "Arquitectura: $(uname -m)"
+          echo "Hostname: $(hostname)"
+          echo "Directorio actual: $(pwd)"
