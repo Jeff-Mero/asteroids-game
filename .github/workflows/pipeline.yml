@@ -37,3 +37,13 @@ jobs:
           echo "Arquitectura: $(uname -m)"
           echo "Hostname: $(hostname)"
           echo "Directorio actual: $(pwd)"
+
+      - name: Descargar el código
+        uses: actions/checkout@v6
+
+      - name: "3. Informe"
+        run: |
+          echo "Carpetas:"
+          find "$CARPETA" -mindepth 1 -maxdepth 1 -type d | sort
+          echo "Archivos Markdown:"
+          find "$CARPETA" -type f -name "*.md" | sort
